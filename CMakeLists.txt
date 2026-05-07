@@ -8,25 +8,21 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Поиск пакетов userver
 find_package(userver REQUIRED)
 
-# Исходные файлы проекта (включая новые модули кеширования и rate limiting)
 set(SOURCES
     src/main.cpp
     src/handlers/auth_handlers.cpp
     src/handlers/user_handlers.cpp
     src/handlers/exercise_handlers.cpp
     src/handlers/workout_handlers.cpp
-    src/cache/redis_cache.cpp
-    src/rate_limiting/rate_limiter.cpp
+    src/storage/storage.cpp
 )
 
-# Заголовочные файлы
 set(HEADERS
     src/handlers/auth_handlers.hpp
     src/handlers/user_handlers.hpp
     src/handlers/exercise_handlers.hpp
     src/handlers/workout_handlers.hpp
-    src/cache/redis_cache.hpp
-    src/rate_limiting/rate_limiter.hpp
+    src/storage/storage.hpp
 )
 
 # Создание исполняемого файла
