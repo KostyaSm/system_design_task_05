@@ -1,0 +1,42 @@
+components_manager:
+  components:
+    # Конфигурация Redis для кеширования и Rate Limiting
+    redis-client:
+      connection-pool:
+        connection-settings:
+          hosts:
+            - host: redis
+              port: 6379
+          limit: 10
+
+    # Конфигурация MongoDB
+    mongo:
+      connection-pool:
+        connection-settings:
+          host: mongo
+          port: 27017
+        limit: 10
+
+    # HTTP Сервер
+    server-listener:
+      task_processors:
+        main-task-processor:
+          threads: 4
+      listener:
+        port: 8080
+        task_processor: main-task-processor
+
+    # Настройки Rate Limiting (читаются компонентом limiter)
+    rate-limiter-config:
+      default:
+        limit: 100
+        window_seconds: 60
+      endpoints:
+        "/v1/auth/login":
+          limit: 20
+          window_seconds: 60
+        "/v1/auth/register":
+          limit: 5
+          window_seconds: 3600
+
+  default_component: server-listener
